@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 def log_in
-  phone = ask_promt(I18n.t('auth.login.prompt_phone'))
-  password = ask_promt(I18n.t('auth.login.prompt_password'))
+  phone = ask_promt('auth.login.prompt_phone')
+  password = ask_promt('auth.login.prompt_password')
 
   user = authenticate_user(phone, password)
 

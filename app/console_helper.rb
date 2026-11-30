@@ -8,7 +8,7 @@ def clear_console
 end
 
 def ask_promt(text)
-  puts text
+  puts_from_I18n(text)
   gets.chomp
 end
 

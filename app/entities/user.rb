@@ -7,7 +7,9 @@ USER_ROLES = {
   admin: 'admin'
 }.freeze
 
-def create_user(users, name, phone, password)
+def create_user(name, phone, password)
+  users = load_users
+
   next_id = create_next_id(users)
 
   hashed_password = hash_password(password)
