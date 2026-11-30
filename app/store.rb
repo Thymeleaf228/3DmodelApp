@@ -55,7 +55,8 @@ def show_materials_catalog
 
   puts_from_I18n('user.catalog.materials_header')
   materials.each do |mat|
-    puts_from_I18n_additional('user.catalog.material_item', { id: mat['id'], name: mat['name'], price: mat['extra_price'] })
+    puts_from_I18n_additional('user.catalog.material_item',
+                              { id: mat['id'], name: mat['name'], price: mat['extra_price'] })
   end
   puts_from_I18n('user.catalog.press_enter')
   gets

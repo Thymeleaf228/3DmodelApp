@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 def puts_from_I18n(text)
   puts I18n.t(text)
 end
