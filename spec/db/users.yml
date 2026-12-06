@@ -1,0 +1,11 @@
+---
+- id: 1
+  name: Alice
+  phone: '123456789'
+  password_digest: "$2a$12$5KMW7RaxKom9i2AND/bTX.tqMn4OciypEFhdr0WK0LSgaXJNRncxq"
+  role: user
+- id: 2
+  name: Alice
+  phone: '123456789'
+  password_digest: "$2a$12$ezDMoNDygtJ2FgZ.gNYnuOFvdAExvk436pZrv9yK0.wq9YNr3QzZG"
+  role: user

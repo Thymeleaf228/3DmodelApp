@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require_relative '../app/console_helper'
+require_relative '../app/require'
 
 RSpec.describe 'Console helper /' do
   it 'clear console' do
@@ -15,19 +15,11 @@ RSpec.describe 'Console helper /' do
     expect(ask_promt('some text')).to eq('yes')
   end
 
-  let(:f_table) do
-    [
-      '67',
-      %w[1 2 3],
-      [%w[one two three]]
-    ]
-  end
-
-  it 'render table' do
-    table = render_table(*f_table)
+  it 'builds a terminal table' do
+    table = render_table('Users', %w[ID Name], [[1, 'Ivan'], [2, 'Olena']])
 
     expect(table).to be_a(Terminal::Table)
-    expect(table.title).to eq('67')
-    expect(table.to_s).to include('1', '2', '3', 'one', 'two', 'three')
+    expect(table.to_s).to include('Users', 'ID', 'Name', 'Ivan', 'Olena')
   end
+
 end

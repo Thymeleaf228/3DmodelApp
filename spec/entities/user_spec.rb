@@ -14,25 +14,16 @@ RSpec.describe 'User entity helpers' do
     ]
   end
 
-  describe '#create_user' do
-    it 'створюємо юзера' do
-      allow(File).to receive(:exist?).with(db_path).and_return(true)
-      allow(YAML).to receive(:load_file).with(db_path).and_return(f_users.dup)
-      allow(BCrypt::Password).to receive(:create).with('secret123').and_return('hash67')
+  describe '#write_users' do
+    it 'writes users data to the database file' do
+      users = [{ 'id' => 1, 'name' => 'Alice' }]
 
-      expected_users = f_users + [
-        {
-          'id' => 3,
-          'name' => 'Oleg',
-          'phone' => '555666777',
-          'password_digest' => 'hash67',
-          'role' => USER_ROLES[:user]
-        }
-      ]
+      expect(File).to receive(:write) do |filepath, content|
+        expect(filepath).to end_with('users.yml')
+        expect(content).to eq(users.to_yaml)
+      end
 
-      expect(File).to receive(:write).with(db_path, expected_users.to_yaml)
-
-      create_user('Oleg', '555666777', 'secret123')
+      write_users(users)
     end
   end
 
@@ -44,6 +35,35 @@ RSpec.describe 'User entity helpers' do
       users = load_users
 
       expect(users).to eq(f_users)
+    end
+  end
+
+describe '#create_user (real file write and read)' do
+    let(:test_db_name) { 'test_users' }
+    let(:test_db_path) { get_path(test_db_name) }
+
+    before do
+      stub_const('USERS_DB_FILE', test_db_name)
+    end
+
+    after do
+      File.delete(test_db_path) if File.exist?(test_db_path)
+    end
+
+    it 'writes the new user to the YAML file and reads it back' do
+      create_user('Alice', '123456789', 'secret123')
+
+      expect(File.exist?(test_db_path)).to be true
+
+      saved_users = load_users
+      expect(saved_users.size).to eq(1)
+
+      created_user = saved_users.first
+      expect(created_user['id']).to eq(1)
+      expect(created_user['name']).to eq('Alice')
+      expect(created_user['phone']).to eq('123456789')
+      expect(created_user['role']).to eq(USER_ROLES[:user])
+      expect(BCrypt::Password.new(created_user['password_digest'])).to eq('secret123')
     end
   end
 end

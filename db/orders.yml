@@ -22,7 +22,7 @@
   size: s
   quantity: 6
   final_price: 993.0
-  status: printing
+  status: ready
 - id: 3
   user_id: '67'
   username: User
@@ -46,4 +46,16 @@
   size: l
   quantity: 67
   final_price: 21775.0
+  status: new
+- id: 5
+  user_id: '12'
+  username: User
+  phone: N/A
+  user_info: User, N/A
+  model_id: 3
+  material_id: 3
+  color: '3'
+  size: s
+  quantity: 3
+  final_price: 1020.0
   status: new

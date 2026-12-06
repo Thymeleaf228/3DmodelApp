@@ -61,7 +61,7 @@ end
 
 def status_change(orders, order)
   translated_status = I18n.t("admin.statuses.#{order['status']}", default: order['status'])
-  puts_from_I18n_additional('admin.change_status.current_status', status: translated_status)
+  puts_from_I18n('admin.change_status.current_status', { status: translated_status })
 
   case order['status']
   when 'new'
@@ -69,7 +69,7 @@ def status_change(orders, order)
   when 'printing'
     update_order_status(orders, order, 'ready')
   else
-    puts_from_I18n_additional('admin.change_status.no_actions', status: translated_status)
+    puts_from_I18n('admin.change_status.no_actions', { status: translated_status })
   end
 end
 
@@ -83,7 +83,7 @@ def run_change_status_work
 
     if order
       clear_console
-      puts_from_I18n_additional('admin.change_status.order_found', id: id)
+      puts_from_I18n('admin.change_status.order_found', { id: id })
       status_change(orders, order)
     else
       puts_from_I18n('admin.change_status.order_not_found')
@@ -117,7 +117,7 @@ def show_orders_list
 end
 
 def print_admin_menu(user)
-  puts_from_I18n_additional('admin.main_menu.greeting', name: user['name'])
+  puts_from_I18n('admin.main_menu.greeting', { name: user['name'] })
   puts_from_I18n('admin.main_menu.body')
 end
 

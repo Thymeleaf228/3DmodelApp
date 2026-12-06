@@ -4,7 +4,7 @@ def log_in
   phone = ask_promt('auth.login.prompt_phone')
   password = ask_promt('auth.login.prompt_password')
 
-  user = authenticate_user(phone, password)
+  user = authenticate_user(phone)
 
   return nil if user.nil?
 
@@ -20,6 +20,6 @@ def password_correct?(user, password)
   verify_password(hash_from_db, password)
 end
 
-def authenticate_user(phone, _password)
+def authenticate_user(phone)
   load_users.find { |user| user['phone'] == phone }
 end
