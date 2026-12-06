@@ -24,3 +24,8 @@
   phone: '12'
   password_digest: "$2a$12$o8.LWBdT.XATQYgQgVBCfu0AQv/V4aBmifeKT7DrC6AFLjvxiTyx6"
   role: user
+- id: 6
+  name: '78'
+  phone: '78'
+  password_digest: "$2a$12$KV7IUMun4sAJ/4IkTi8NxOMg4tvFe5yfQhIdGJLvQKyvXYZmjUduO"
+  role: user

@@ -6,8 +6,8 @@ def run_store_menu(logged_user, cart = [])
   clear_console
   username = logged_user.is_a?(Hash) ? (logged_user['name'] || logged_user[:name]) : logged_user
 
-  puts_from_I18n_additional('user.store_menu.greeting', { username: username })
-  puts_from_I18n_additional('user.store_menu.body', { count: cart.size })
+  puts_from_I18n('user.store_menu.greeting', { username: username })
+  puts_from_I18n('user.store_menu.body', { count: cart.size })
   print_from_I18n('user.store_menu.prompt')
 
   choice = gets.chomp
@@ -43,7 +43,7 @@ def show_models_catalog
 
   puts_from_I18n('user.catalog.models_header')
   models.each do |m|
-    puts_from_I18n_additional('user.catalog.model_item', { id: m['id'], title: m['title'], price: m['base_price'] })
+    puts_from_I18n('user.catalog.model_item', { id: m['id'], title: m['title'], price: m['base_price'] })
   end
   puts_from_I18n('user.catalog.press_enter')
   gets
@@ -55,7 +55,7 @@ def show_materials_catalog
 
   puts_from_I18n('user.catalog.materials_header')
   materials.each do |mat|
-    puts_from_I18n_additional('user.catalog.material_item', { id: mat['id'], name: mat['name'], price: mat['extra_price'] })
+    puts_from_I18n('user.catalog.material_item', { id: mat['id'], name: mat['name'], price: mat['extra_price'] })
   end
   puts_from_I18n('user.catalog.press_enter')
   gets
@@ -97,7 +97,7 @@ def add_to_cart(cart)
   size_coef = SIZE_COEFFICIENTS[size_input]
 
   clear_console
-  puts_from_I18n_additional(
+  puts_from_I18n(
     'user.add_to_cart.summary',
     {
       model_title: selected_model['title'],
@@ -153,7 +153,7 @@ def manage_cart(cart, logged_user)
     total_sum += subtotal
     total_items_count += item['quantity']
 
-    puts_from_I18n_additional(
+    puts_from_I18n(
       'user.cart.item_details',
       {
         index: index + 1,
@@ -170,10 +170,10 @@ def manage_cart(cart, logged_user)
   if total_items_count >= 5
     discount_sum = total_sum * 0.1
     total_sum -= discount_sum
-    puts_from_I18n_additional('user.cart.discount', { discount_sum: discount_sum.round(2) })
+    puts_from_I18n('user.cart.discount', { discount_sum: discount_sum.round(2) })
   end
 
-  puts_from_I18n_additional('user.cart.total_sum', { total: total_sum.round(2) })
+  puts_from_I18n('user.cart.total_sum', { total: total_sum.round(2) })
   puts_from_I18n('user.cart.actions')
   print_from_I18n('user.cart.prompt_action')
 
@@ -189,7 +189,7 @@ def manage_cart(cart, logged_user)
     idx = gets.chomp.to_i - 1
     if idx >= 0 && idx < cart.size
       removed = cart.delete_at(idx)
-      puts_from_I18n_additional('user.cart.item_deleted', { model: removed['model'] })
+      puts_from_I18n('user.cart.item_deleted', { model: removed['model'] })
     else
       puts_from_I18n('user.cart.invalid_index')
     end

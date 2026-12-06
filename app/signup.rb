@@ -9,11 +9,11 @@ def sign_up
 
   users = load_users
   if users.any? { |user| user['phone'] == phone }
-    puts_from_I18n_additional('auth.signup.phone_exists', phone: phone)
+    puts_from_I18n('auth.signup.phone_exists', { phone: phone })
   else
     puts_from_I18n('auth.signup.registering')
     create_user(name, phone, password)
 
-    puts_from_I18n_additional('auth.signup.success', name: name)
+    puts_from_I18n('auth.signup.success', { name: name })
   end
 end
